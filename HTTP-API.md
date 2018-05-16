@@ -57,7 +57,7 @@
 
 |参数名称 | 是否必须 | 类型 | 描述 | 默认值 | 取值范围|
 ---|---|---|---|---|---
-orderNo | Y | string | 订单号
+orderNo | true| string | 订单号
 
 >curl请求示例
 ```shell
