@@ -49,3 +49,63 @@
   "message" : "系统内部错误"
 }
 ```
+
+## 查询订单成交详细信息
+#### GET /trade/get_detail 根据orderNo查询某笔订单的成交明细，一个订单号可能对应多笔成交记录。
+
+>请求参数：
+
+|参数名称 | 是否必须 | 类型 | 描述 | 默认值 | 取值范围|
+---|---|---|---|---|---
+orderNo | Y | string | 订单号
+
+>curl请求示例
+```
+curl -i http://ioex.mo9.com/trade/get_detail?orderNo=OTC20183453231234345345
+```
+> 响应数据
+
+| 参数名称 | 数据类型 | 描述 | 取值范围 |
+| ------- | -------- | --- | -------- |
+| code  | integer | 请求的处理结果 | 0 或其余错误码 |
+| message | string | 错误信息 | |
+| data | object | 响应的数据封装字段 | |
+| data.entities | array | 具体的数据列表 | |
+|orderNo | string  | 订单号
+|userCode | string | 用户code
+|orderType | string   | 限价或市价订单（limit/market）
+|tradeType | string   | 买入还是卖出（sell/buy）
+|dealPrice | number   | 成交价
+|dealQuantity | number| 成交量
+|serviceFee | number |  手续费
+|baseEncryptCurrencyAlias | string |流通数字货币简称(e.g : usdt)
+|targetEncryptCurrencyAlias | string |商品数字货币简称(e.g : btc)
+|dealTimeStamp | integer |成交时间
+
+> 响应示例
+
+```
+{
+    "code": 0,
+    "message": "message",
+    "begin": 1234567890,
+    "end": 1234567899,
+    "reqId": 326823539871191040,
+    "data": {
+        "entities": [{
+            "orderNo": "OTC234234",
+            "userCode": "u1489656816867",
+            "orderType": "limit",
+            "tradeType": "sell",
+            "dealPrice": 100212,
+            "dealQuantity": 0.12454521,
+            "serviceFee": 0.0235,
+            "baseEncryptCurrencyAlias": "btc",
+            "targetEncryptCurrencyAlias": "etc",
+            "dealTime": 135456462312
+        }]
+    }
+}
+
+```
+
