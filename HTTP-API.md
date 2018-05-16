@@ -99,7 +99,7 @@ curl -i http://ioex.mo9.com/trade/get_detail?orderNo=OTC20183453231234345345
             "serviceFee": 0.0235,
             "baseEncryptCurrencyAlias": "btc",
             "targetEncryptCurrencyAlias": "etc",
-            "dealTime": 135456462312
+            "dealTimeStamp ": 135456462312
         }]
     }
 }
