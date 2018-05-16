@@ -51,7 +51,7 @@
 ```
 
 ## 查询订单成交详细信息
-#### GET /trade/get_detail 根据orderNo查询某笔订单的成交明细，一个订单号可能对应多笔成交记录。
+#### GET /trade/get_detail 根据orderNo查询某笔订单的成交明细，一个订单号可能对应多笔成交记录
 
 >请求参数：
 
@@ -60,7 +60,7 @@
 orderNo | Y | string | 订单号
 
 >curl请求示例
-```
+```shell
 curl -i http://ioex.mo9.com/trade/get_detail?orderNo=OTC20183453231234345345
 ```
 > 响应数据
