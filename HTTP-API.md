@@ -88,9 +88,6 @@ curl -i http://ioex.mo9.com/trade/get_detail?orderNo=OTC20183453231234345345
 {
     "code": 0,
     "message": "message",
-    "begin": 1234567890,
-    "end": 1234567899,
-    "reqId": 326823539871191040,
     "data": {
         "entities": [{
             "orderNo": "OTC234234",
