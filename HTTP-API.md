@@ -156,6 +156,7 @@ curl -i http://ioex.mo9.com/trade/search?tradePair=btc_usdt&orderType=limit&trad
     "code": 0,
     "message": "message",
     "data": {
+        "total":1,
         "entities": [
             {
                 "orderNo": "OTC234234",
