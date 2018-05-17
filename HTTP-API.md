@@ -118,12 +118,15 @@ curl -i http://ioex.mo9.com/trade/get_detail?orderNo=OTC20183453231234345345
 
 |参数名称 | 是否必须 | 类型 | 描述 | 默认值 | 取值范围|
 ---|---|---|---|---|---
-symble| true| string | 交易对 e.g: btc_usdt, btc_etc
-size| false| integer| 需要获取记录条数 | 1
+tradePair| true| string | 交易对,格式：支付货币_获得货币，例如：btc_usdt，表示用btc买usdt
+orderType| false| string | 订单类型,限价或市价 | |limit/market
+tradeType| false| string | 交易类型,买或卖 | |buy/sell
+pageNo| false| integer| 分页参数 | 1 
+pageSize| false | integer | 分页参数|100
 
 >curl请求示例
 ```shell
-curl -i http://ioex.mo9.com/trade/search?symble=btc_usdt&size=100
+curl -i http://ioex.mo9.com/trade/search?tradePair=btc_usdt&orderType=limit&tradeType=buy&pageNo=1&pageSize=100
 ```
 > 响应数据
 
