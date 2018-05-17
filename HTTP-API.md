@@ -71,15 +71,17 @@ curl -i http://ioex.mo9.com/trade/get_detail?orderNo=OTC20183453231234345345
 | message | string | 错误信息 | |
 | data | object | 响应的数据封装字段 | |
 | data.entities | array | 具体的数据列表 | |
+| data.total| integer| 返回数据条数 | |
 |orderNo | string  | 订单号
 |userCode | string | 用户code
 |orderType | string   | 限价或市价订单（limit/market）
 |tradeType | string   | 买入还是卖出（sell/buy）
 |dealPrice | number   | 成交价
-|dealQuantity | number| 成交量
+|payQuantity | number| 支付量
+|earnQuantity | number| 获得量
 |serviceFee | number |  手续费
-|baseEncryptCurrencyAlias | string |流通数字货币简称(e.g : usdt)
-|targetEncryptCurrencyAlias | string |商品数字货币简称(e.g : btc)
+|payEncryptCurrencyAlias | string |支付数字货币简称(e.g : usdt)
+|earnEncryptCurrencyAlias | string |获得数字货币简称(e.g : btc)
 |dealTimeStamp | integer |成交时间
 
 > 响应示例
@@ -89,18 +91,21 @@ curl -i http://ioex.mo9.com/trade/get_detail?orderNo=OTC20183453231234345345
     "code": 0,
     "message": "message",
     "data": {
-        "entities": [{
-            "orderNo": "OTC234234",
-            "userCode": "u1489656816867",
-            "orderType": "limit",
-            "tradeType": "sell",
-            "dealPrice": 100212,
-            "dealQuantity": 0.12454521,
-            "serviceFee": 0.0235,
-            "baseEncryptCurrencyAlias": "btc",
-            "targetEncryptCurrencyAlias": "etc",
-            "dealTimeStamp ": 135456462312
-        }]
+        "entities": [
+            {
+                "orderNo": "OTC234234",
+                "userCode": "u1489656816867",
+                "orderType": "limit",
+                "tradeType": "sell",
+                "dealPrice": 100212,
+                "payQuantity": 0.025656,
+                "earnQuantity": 1245,
+                "serviceFee": 0.0235,
+                "payEncryptCurrencyAlias": "btc",
+                "earnEncryptCurrencyAlias": "etc",
+                "dealTimeStamp ": 135456462312
+            }
+        ]
     }
 }
 
@@ -134,10 +139,11 @@ curl -i http://ioex.mo9.com/trade/search?symble=btc_usdt&size=100
 |orderType | string   | 限价或市价订单（limit/market）
 |tradeType | string   | 买入还是卖出（sell/buy）
 |dealPrice | number   | 成交价
-|dealQuantity | number| 成交量
+|payQuantity | number| 支付量
+|earnQuantity | number| 获得量
 |serviceFee | number |  手续费
-|baseEncryptCurrencyAlias | string |流通数字货币简称(e.g : usdt)
-|targetEncryptCurrencyAlias | string |商品数字货币简称(e.g : btc)
+|payEncryptCurrencyAlias | string |支付数字货币简称(e.g : usdt)
+|earnEncryptCurrencyAlias | string |获得数字货币简称(e.g : btc)
 |dealTimeStamp | integer |成交时间
 
 > 响应示例
@@ -147,19 +153,21 @@ curl -i http://ioex.mo9.com/trade/search?symble=btc_usdt&size=100
     "code": 0,
     "message": "message",
     "data": {
-        "total":1,
-        "entities": [{
-            "orderNo": "OTC234234",
-            "userCode": "u1489656816867",
-            "orderType": "limit",
-            "tradeType": "sell",
-            "dealPrice": 100212,
-            "dealQuantity": 0.12454521,
-            "serviceFee": 0.0235,
-            "baseEncryptCurrencyAlias": "btc",
-            "targetEncryptCurrencyAlias": "etc",
-            "dealTimeStamp ": 135456462312
-        }]
+        "entities": [
+            {
+                "orderNo": "OTC234234",
+                "userCode": "u1489656816867",
+                "orderType": "limit",
+                "tradeType": "sell",
+                "dealPrice": 100212,
+                "payQuantity": 0.025656,
+                "earnQuantity": 1245,
+                "serviceFee": 0.0235,
+                "payEncryptCurrencyAlias": "btc",
+                "earnEncryptCurrencyAlias": "etc",
+                "dealTimeStamp ": 135456462312
+            }
+        ]
     }
 }
 
