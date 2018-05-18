@@ -176,3 +176,433 @@ curl -i http://ioex.mo9.com/trade/search?tradePair=btc_usdt&orderType=limit&trad
 }
 
 ```
+
+## 公共API
+
+#### GET /entrusts/currency/allListTarget  查询支持的所有交易对及精度
+
+> 请求参数
+
+(无)
+
+> 响应数据
+
+| 参数名称 | 数据类型 | 描述 | 取值范围 |
+| ------- | -------- | --- | -------- |
+| code  | integer | 请求的处理结果 | 0 或其余错误码 |
+| message | string | 错误信息 | |
+| data | object | 响应的数据封装字段 | |
+| data.entities | array | 具体的数据列表 | |
+| baseCurrencyId | integer | 基准货币id | |
+| baseAlias | string | 基准货币 | |
+| targetCurrencies | array | 目标货币列表 | |
+| targetCurrencyId | integer | 目标货币id | |
+| name | string | 货币名称 | |
+| alias | string | 货币别名 | |
+| todayStartPrice | float | 当日起始价格 | |
+| currentPrice | float | 当前最新价格 | |
+| pricePrecision | integer | 价格精度位数 | |
+| amountPrecision | integer | 数量精度位数 | |
+
+> 响应示例
+
+```
+{
+  "code": 0,
+  "message": "ok",
+  "data": {
+    "entities": [
+      {
+        "baseCurrencyId": 1,
+        "baseAlias": "BTC",
+        "targetCurrencies": [
+          {
+            "tradePareId": 1,
+            "targetCurrencyId": 2,
+            "name": "以太币",
+            "alias": "ETH",
+            "todayStartPrice": 1.64000000,
+            "currentPrice": 2.09000000,
+            "pricePrecision": 8,
+            "amountPrecision": 8
+          },
+          {
+            "tradePareId": 2,
+            "targetCurrencyId": 3,
+            "name": "比特现金",
+            "alias": "BCH",
+            "todayStartPrice": 0.10000000,
+            "currentPrice": 0.10000000,
+            "pricePrecision": 8,
+            "amountPrecision": 8
+          }
+        ]
+      },
+      {
+        "baseCurrencyId": 2,
+        "baseAlias": "ETH",
+        "targetCurrencies": [
+          {
+            "tradePareId": 5,
+            "targetCurrencyId": 3,
+            "name": "比特现金",
+            "alias": "BCH",
+            "todayStartPrice": 1.50000000,
+            "currentPrice": 1.50000000,
+            "pricePrecision": 8,
+            "amountPrecision": 8
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+
+#### GET /entrusts/currency/list  查询支持的所有币种
+
+> 请求参数
+
+(无)
+
+> 响应数据
+
+| 参数名称 | 数据类型 | 描述 | 取值范围 |
+| ------- | -------- | --- | -------- |
+| code  | integer | 请求的处理结果 | 0 或其余错误码 |
+| message | string | 错误信息 | |
+| data | object | 响应的数据封装字段 | |
+| data.entities | array | 币种的数据列表 | |
+
+> 响应示例
+
+```
+{
+  "code": 0,
+  "message": "ok",
+  "data": {
+    "entities": [
+      "BTC",
+      "ETH",
+      "BCH",
+      "LTC"
+    ]
+  }
+}
+```
+
+
+## 交易API
+
+#### POST /entrusts/third/order/delegateLimit 下单(限价)
+
+> 请求参数
+
+|参数名称 | 是否必须 | 类型 | 描述 | 默认值 | 取值范围|
+|--------| -------- | ---- | --- | -----| --------|
+|userCode | true | string | 用户的code | | 
+|tradeType | true | string | 交易类型 | sell:卖, buy:买 | 
+|baseCurrency | true | string | 基准货币 | | 
+|targetCurrency | true | string | 目标货币 | | 
+|price | true | float | 价格 | |
+|quantity | true | float | 数量 | |
+|clientTime | true | timestamp | 客户端时间 | |
+|requestToken | true | string | 由客户端生成的随机字符串, 用于防止重复提交, 每个requestToken只会生成一笔托单 | |
+
+> 请求示例
+
+```
+{
+    "tradeType|regexp": "sell",
+    "baseCurrency": "BTC", 
+    "targetCurrency": "ETH",
+    "price": 1.234,
+    "quantity": 0.987,
+    "userCode":"428569698326544384",
+    "clientTime": 1526636599230,
+    "requestToken":"fasdf231cv2133df"
+}
+```
+> 响应数据
+
+| 参数名称 | 数据类型 | 描述 | 取值范围 |
+| ------- | -------- | --- | -------- |
+| code  | integer | 请求的处理结果 | 0 或其余错误码 |
+| message | string | 错误信息 | |
+| data | object | 响应的数据封装字段 | |
+| data.orderCode | string | 订单号 | |
+
+> 响应示例
+
+```
+{
+  "code": 0,
+  "message": "ok",
+    "data": {
+    "orderCode": "3123123123"
+  }
+}
+```
+
+> 错误信息响应示例
+
+```
+{
+  "code" : 11150004,
+  "message" : "缺少参数或参数错误"
+}
+{
+  "code" : 11150007,
+  "message" : "重复请求已处理"
+}
+{
+  "code" : 100110000,
+  "message" : "系统内部错误"
+}
+```
+
+#### POST /entrusts/third/order/cancel  委托撤销
+
+> 请求参数
+
+|参数名称 | 是否必须 | 类型 | 描述 | 默认值 | 取值范围|
+|--------| -------- | ---- | --- | -----| --------|
+|userCode | true | string | 用户的code | | 
+|orderCode | true | string | 订单的code | 
+
+> 响应数据
+
+| 参数名称 | 数据类型 | 描述 | 取值范围 |
+| ------- | -------- | --- | -------- |
+| code  | integer | 请求的处理结果 | 0 或其余错误码 |
+| message | string | 错误信息 | |
+
+
+> 响应示例
+
+```
+{
+  "code" : 0,
+  "message" : "ok"
+}
+```
+
+#### POST /entrusts/third/order/cancelAll  委托全部撤销
+
+> 请求参数
+
+|参数名称 | 是否必须 | 类型 | 描述 | 默认值 | 取值范围|
+|--------| -------- | ---- | --- | -----| --------|
+|userCode | true | string | 用户的code | | 
+
+> 响应数据
+
+| 参数名称 | 数据类型 | 描述 | 取值范围 |
+| ------- | -------- | --- | -------- |
+| code  | integer | 请求的处理结果 | 0 或其余错误码 |
+| message | string | 错误信息 | |
+
+
+> 响应示例
+
+```
+{
+  "code" : 0,
+  "message" : "ok"
+}
+```
+
+
+#### GET /entrusts/third/order/detail  查询某个订单详情
+
+> 请求参数
+
+|参数名称 | 是否必须 | 类型 | 描述 | 默认值 | 取值范围|
+|--------| -------- | ---- | --- | -----| --------|
+|userCode | true | string | 用户的code | | 
+|orderCode | true | string | 订单的code | 
+
+> 响应数据
+
+| 参数名称 | 数据类型 | 描述 | 取值范围 |
+| ------- | -------- | --- | -------- |
+| code  | integer | 请求的处理结果 | 0 或其余错误码 |
+| message | string | 错误信息 | |
+| data | object | 响应的数据封装字段 | |
+| orderCode | string | 订单号 | |
+| createdTime | timestamp | 创建时间 | |
+| baseCurrency | string | 基准货币 | |
+| targetCurrency | string | 目标货币 | |
+| tradeType | string | 交易类型 | sell:卖, buy:买 |
+| orderPrice | float | 委托单价 | |
+| orderTargetQuantity | float | 委托数量 | |
+| dealTargetQuantity | float | 成交数量 | |
+| dealBaseAmount | float | 成交金额 | |
+| serviceFee | float | 手续费 | |
+| status | string | 交易类型 | DELEGATING:托单中, DELEGATE_FAILED:托单失败, TRADING:交易中, COMPLETE:完成交易, WITHDRAW:撤销 |
+| lastedDealTime | timestamp | 最后成交时间 | |
+| mode | string | 交易模式 | limit:限价交易, market:市价交易 |
+
+> 响应示例
+
+```
+{
+  "code": 0,
+  "message": "ok",
+  "data": {
+    "serviceFee": 1.00000000,
+    "targetCurrency": "ETH",
+    "dealTargetQuantity": 3.00000000,
+    "dealBaseAmount": 633333333.00000030,
+    "baseCurrency": "BTC",
+    "lastedDealTime": 1526625036000,
+    "mode": "limit",
+    "orderTargetQuantity": 0.00000110,
+    "createdTime": 1526373830000,
+    "orderCode": "193807730430054400000010",
+    "orderPrice": 211111111.00000010,
+    "tradeType": "buy",
+    "status": "DELEGATE_FAILED"
+  }
+}
+```
+
+> 错误信息响应示例
+
+```
+{
+  "code" : 100110000,
+  "message" : "系统内部错误"
+}
+```
+
+#### GET /entrusts/third/order/listCurrent  查询当前委托
+
+> 请求参数
+
+|参数名称 | 是否必须 | 类型 | 描述 | 默认值 | 取值范围|
+|--------| -------- | ---- | --- | -----| --------|
+|userCode | true | string | 用户的code | | 
+|startTime | false | timestamp | 开始时间 | | 
+|endTime | false | timestamp | 结束时间 | | 
+|baseCurrency | false | string | 基准货币 | | 
+|targetCurrency | false | string | 目标货币 | | 
+|tradeType | false | string | 基准货币 | sell:卖, buy:买 |
+|pageNum | false | integer | 页数 | |
+|pageSize | false | integer | 每页大小 | |
+
+> 响应数据
+
+| 参数名称 | 数据类型 | 描述 | 取值范围 |
+| ------- | -------- | --- | -------- |
+| code  | integer | 请求的处理结果 | 0 或其余错误码 |
+| message | string | 错误信息 | |
+| data | object | 响应的数据封装字段 | |
+| pageNum | integer | 当前页 | |
+| pageSize | integer | 每页记录条数 | |
+| total | integer | 总条数 | |
+| data.entities | array | 具体的数据列表 | |
+| orderCode | string | 订单号 | |
+| date | timestamp | 创建时间 | |
+| baseCurrency | string | 基准货币 | |
+| targetCurrency | string | 目标货币 | |
+| tradeType | string | 交易类型 | sell:卖, buy:买 |
+| orderPrice | float | 委托单价 | |
+| orderTargetQuantity | float | 委托数量 | |
+| dealTargetQuantity | float | 成交数量 | |
+| dealBaseAmount | float | 成交金额 | |
+| serviceFee | float | 手续费 | |
+| status | string | 交易类型 | 10:托单中, 11:托单失败, 20:交易中, 30:完成交易, 40:撤销 |
+
+> 响应示例
+
+```
+{
+    "code": 0,
+    "message": "ok",
+    "data": {
+        "entities": [{
+            "orderCode": 1024, 
+            "date": 1526625036000,
+            "baseCurrency": "BTC", 
+            "targetCurrency": BTC", 
+            "tradeType": "sell",
+            "orderPrice": 12.345, 
+            "orderTargetQuantity": 0.345,
+            "dealTargetQuantity": 0.23,
+            "dealBaseAmount": 23.456,
+            "serviceFee": 0.014, 
+            "status": 30 
+        }],
+        "pageNum": 1,
+        "pageSize": 10, 
+        "total": 1 
+    }
+}
+```
+
+#### GET /entrusts/third/order/listHistory  查询历史委托
+
+> 请求参数
+
+|参数名称 | 是否必须 | 类型 | 描述 | 默认值 | 取值范围|
+|--------| -------- | ---- | --- | -----| --------|
+|userCode | true | string | 用户的code | | 
+|startTime | false | timestamp | 开始时间 | | 
+|endTime | false | timestamp | 结束时间 | | 
+|baseCurrency | false | string | 基准货币 | | 
+|targetCurrency | false | string | 目标货币 | | 
+|tradeType | false | string | 基准货币 | sell:卖, buy:买 |
+|pageNum | false | integer | 页数 | |
+|pageSize | false | integer | 每页大小 | |
+
+> 响应数据
+
+| 参数名称 | 数据类型 | 描述 | 取值范围 |
+| ------- | -------- | --- | -------- |
+| code  | integer | 请求的处理结果 | 0 或其余错误码 |
+| message | string | 错误信息 | |
+| data | object | 响应的数据封装字段 | |
+| pageNum | integer | 当前页 | |
+| pageSize | integer | 每页记录条数 | |
+| total | integer | 总条数 | |
+| data.entities | array | 具体的数据列表 | |
+| orderCode | string | 订单号 | |
+| date | timestamp | 创建时间 | |
+| baseCurrency | string | 基准货币 | |
+| targetCurrency | string | 目标货币 | |
+| tradeType | string | 交易类型 | sell:卖, buy:买 |
+| orderPrice | float | 委托单价 | |
+| orderTargetQuantity | float | 委托数量 | |
+| dealTargetQuantity | float | 成交数量 | |
+| dealBaseAmount | float | 成交金额 | |
+| serviceFee | float | 手续费 | |
+| status | string | 交易类型 | 10:托单中, 11:托单失败, 20:交易中, 30:完成交易, 40:撤销 |
+
+> 响应示例
+
+```
+{
+    "code": 0,
+    "message": "ok",
+    "data": {
+        "entities": [{
+            "orderCode": 1024, 
+            "date": 1526625036000,
+            "baseCurrency": "BTC", 
+            "targetCurrency": BTC", 
+            "tradeType": "sell",
+            "orderPrice": 12.345, 
+            "orderTargetQuantity": 0.345,
+            "dealTargetQuantity": 0.23,
+            "dealBaseAmount": 23.456,
+            "serviceFee": 0.014, 
+            "status": 30 
+        }],
+        "pageNum": 1,
+        "pageSize": 10, 
+        "total": 1 
+    }
+}
+```
