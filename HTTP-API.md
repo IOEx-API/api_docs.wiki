@@ -302,7 +302,7 @@ curl -i http://ioex.mo9.com/trade/search?tradePair=btc_usdt&orderType=limit&trad
 |参数名称 | 是否必须 | 类型 | 描述 | 默认值 | 取值范围|
 |--------| -------- | ---- | --- | -----| --------|
 |userCode | true | string | 用户的code | | 
-|tradeType | true | string | 交易类型 | sell:卖, buy:买 | 
+|tradeType | true | string | 交易类型 | | sell:卖, buy:买 |
 |baseCurrency | true | string | 基准货币 | | 
 |targetCurrency | true | string | 目标货币 | | 
 |price | true | float | 价格 | |
@@ -488,7 +488,7 @@ curl -i http://ioex.mo9.com/trade/search?tradePair=btc_usdt&orderType=limit&trad
 |endTime | false | timestamp | 结束时间 | | 
 |baseCurrency | false | string | 基准货币 | | 
 |targetCurrency | false | string | 目标货币 | | 
-|tradeType | false | string | 基准货币 | sell:卖, buy:买 |
+|tradeType | false | string | 基准货币 | | sell:卖, buy:买 |
 |pageNum | false | integer | 页数 | |
 |pageSize | false | integer | 每页大小 | |
 
@@ -554,7 +554,7 @@ curl -i http://ioex.mo9.com/trade/search?tradePair=btc_usdt&orderType=limit&trad
 |endTime | false | timestamp | 结束时间 | | 
 |baseCurrency | false | string | 基准货币 | | 
 |targetCurrency | false | string | 目标货币 | | 
-|tradeType | false | string | 基准货币 | sell:卖, buy:买 |
+|tradeType | false | string | 基准货币 | | sell:卖, buy:买 |
 |pageNum | false | integer | 页数 | |
 |pageSize | false | integer | 每页大小 | |
 
