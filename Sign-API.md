@@ -78,7 +78,8 @@ appId=1234567&timestamp=2018-05-20T13:14:00Z&signatureMethod=HmacSHA1&secretKey=
 *  要进行签名的密钥（SecretKey）  
 *  得到签名计算结果并进行 Base64编码
 
-5 得到的签名计算结果
+5 得到的签名计算结果  
+
 签名计结果作为请求参数放到API请求头字段（signature）中
 
 6 发送API请求  
