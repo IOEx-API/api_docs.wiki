@@ -5,7 +5,7 @@
 ## 合法请求结构
 基于安全考虑，所有API 请求都必须进行签名运算。一个合法的请求由以下几部分组成:  
 
--  请求地址 :  [https://api.ioex.com] 后面跟上请求的API地址。例：/api/v1/order/order  
+-  请求地址 :  [https://api.ioex.com] 后面跟上请求的API地址。例：/account/find_accounts 
 -  API 访问密钥（secretKey）:  您申请的 APIKEY 中的secretKey
 -  API 用户访问key（appId）：您申请的 APIKEY 中的appId
 -  时间戳（timestamp）：UTC时间时间戳-( 2018-05-20T13:14:00Z)
@@ -58,7 +58,8 @@ body=jsonstr
 
 请求中的请求头需要进行key0=vaule0&key1=value2格式进行规范  
 
-eg：
+eg:  
+
 appId=1234567&timestamp=2018-05-20T13:14:00Z&signatureMethod=HmacSHA1&secretKey=xxxxxxx
 
 3 规范所需要进行签名的最终数据
