@@ -1,4 +1,5 @@
-﻿﻿﻿﻿﻿﻿﻿﻿﻿## 签名策略
+﻿﻿﻿﻿﻿﻿﻿﻿
+## 签名策略
 [API 签名认证](https://github.com/IOEx-API/api_docs/wiki/sign-api)
 
 ## 合法请求结构
