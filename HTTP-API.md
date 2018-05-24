@@ -49,6 +49,59 @@
   "message" : "系统内部错误"
 }
 ```
+**GET  /api/millston/v1/account/get\_account_balance 查询当前用户指定账户的余额**
+
+请求参数:
+
+|参数名称   | 是否必须 |    数据类型    |  描述 | 取值范围 |
+| ---------      | -----------:|  ----------------: |  -------| :-----------:|
+| userCode |	true	  |       String        | 用户编码|  |
+|accountId|  true        |       String       |账户Id||
+
+响应数据:
+
+|参数名称   | 是否必须 |    数据类型    | 描述        |  取值范围 |
+| ---------      | -----------:|  ----------------: |  -----------:| :----------:  |
+|id              |	true    |	long            | 账户 Id    |     |	
+|type|   true|	string  |	账户类型	|spot：现货账户|       
+|userCode |   true    |   string|用户编码 | |
+|list|	false|	Array|	子账户数组||	
+
+list字段说明:
+
+|参数名称   | 是否必须 |    数据类型    |  描述 | 取值范围 |
+| ---------      | -----------:|  ----------------: |  -------| :-----------:|
+| balance    |   true	  |       string        | 账户余额|            |
+|currency    |  true      |       string       |   币种    |              |
+|type           | true	  |       string	  |类型      | trade: 交易余额，frozen: 冻结余额|
+
+请求响应例子:
+
+```
+/* GET  /api/millston/v1/account/get_account_balance_info?userCode= & accountId= */
+{
+
+    "code": 0,
+    "data": {
+        "entity": {
+            "id": 793,
+            "type": "spot",
+            "userCode": "22222",
+            "list": [
+                {
+                    "currency": "BTC",
+                    "type": "trade",
+                    "balance": "19131.5722"
+                },
+                {
+                    "currency": "BTC",
+                    "type": "frozen",
+                    "balance": "50000000"
+                }
+            ]
+        }
+    }
+}
 
 ## 查询订单成交详细信息
 #### GET /trade/get_detail 根据orderNo查询某笔订单的成交明细，一个订单号可能对应多笔成交记录
