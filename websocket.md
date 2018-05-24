@@ -1,4 +1,23 @@
 ws_api_Reference  
+
+## 正确建立webscoket连接的例子 ##
+引入如下的js文件
+
+```
+<script src="http://cdn.bootcss.com/stomp.js/2.3.3/stomp.min.js"></script>
+<script src="https://cdn.bootcss.com/sockjs-client/1.1.4/sockjs.min.js"></script>
+
+```
+建立连接时需要在header中携带您的appId和secretKey信息
+```
+    var headers = {
+        appId: 'appid_value',
+        secretKey: 'secretKey_value'
+    };
+    var socket = new SockJS("https://ip:port/webSocketServer");
+    var stomp = Stomp.over(socket);
+    stomp.connect(headers, function (frame) {...}
+```
 ## 订阅KLine数据  /topic/sub.market.$target.$base.kline.$period ##
 成功建立WebSocket API的连接之后，需要订阅数据
 
