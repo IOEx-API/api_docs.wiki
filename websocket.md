@@ -7,6 +7,7 @@ ws_api_Reference
 | target | true| string | 目标货币名称 |-  | btc,eth,lba..  | 
 | base | true| string | 基准货币名称 |-  | usdt,eth,btc  | 
 | period | true| string | k线周期 |-  | 1min, 5min, 15min, 30min, 1hour, 2hour, 4hour, 6hour, 12hour, 1D, 1W, 1M  | 
+
 正确订阅的例子  
 ```
  stomp.subscribe("/topic/sub.market.btc.eth.kline.1M", function (message) {
@@ -60,6 +61,7 @@ websocket连接建立之后订阅该主题可以获取一次性的KLine数据
 | period | true| string | k线周期 |-  | 1min, 5min, 15min, 30min, 1hour, 2hour, 4hour, 6hour, 12hour, 1D, 1W, 1M  | 
 | from | true| long | K线的开始时间 |-  | 小于当前系统时间  |
 | to | true| long | K线的结束 |-  | 小于当前系统时间  |
+
 请求KLine数据的例子
 ```
  stomp.subscribe("/app/req.market.eth.btc.kline.1M.1027066528452.1527066528452", function (message) {
@@ -91,6 +93,7 @@ websocket连接建立之后订阅该主题可以获取一次性的KLine数据
 | - | :-: | -: |  - | :-: | :-: | 
 | target | true| string | 目标货币名称 |-  | btc,eth,lba..  | 
 | base | true| string | 基准货币名称 |-  | usdt,eth,btc  | 
+
 正确订阅的例子  
 ```
  stomp.subscribe("/topic/sub.market.btc.eth.depth", function (message) {
@@ -173,6 +176,7 @@ websocket连接建立之后订阅该主题可以获取一次性的KLine数据
 | - | :-: | -: |  - | :-: | :-: | 
 | target | true| string | 目标货币名称 |-  | btc,eth,lba..  | 
 | base | true| string | 基准货币名称 |-  | usdt,eth,btc  | 
+
 正确订阅的例子  
 ```
  stomp.subscribe("/topic/sub.market.btc.eth.trade.detail", function (message) {
@@ -224,6 +228,7 @@ websocket连接建立之后订阅该主题可以获取一次性的KLine数据
 | - | :-: | -: |  - | :-: | :-: | 
 | target | true| string | 目标货币名称 |-  | btc,eth,lba..  | 
 | base | true| string | 基准货币名称 |-  | usdt,eth,btc  | 
+
 请求Trade Detail数据的例子
 ```
  stomp.subscribe("/app/req.market.btc.eth.trade.detail", function (message) {
@@ -258,6 +263,7 @@ websocket连接建立之后订阅该主题可以获取一次性的KLine数据
 | - | :-: | -: |  - | :-: | :-: | 
 | target | true| string | 目标货币名称 |-  | btc,eth,lba..  | 
 | base | true| string | 基准货币名称 |-  | usdt,eth,btc  | 
+
 请求Market Detail数据的例子
 ```
  stomp.subscribe("/app/req.market.btc.eth.detail", function (message) {
