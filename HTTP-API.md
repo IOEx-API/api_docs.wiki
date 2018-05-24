@@ -49,7 +49,7 @@
   "message" : "系统内部错误"
 }
 ```
-**GET  /api/millston/v1/account/get\_account_balance 查询当前用户指定账户的余额**
+**GET  /account/get\_account_balance 查询当前用户指定账户的余额**
 
 请求参数:
 
@@ -78,7 +78,7 @@ list字段说明:
 请求响应例子:
 
 ```
-/* GET  /api/millston/v1/account/get_account_balance_info?userCode= & accountId= */
+/* GET  /account/get_account_balance_info?userCode= & accountId= */
 {
 
     "code": 0,
