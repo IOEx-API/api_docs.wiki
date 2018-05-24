@@ -3,7 +3,7 @@
 
 ## 账户API
 
-#### GET /account/find_accounts  获取指定用户的账户列表
+#### GET /account/find_all_accounts  获取指定用户的账户列表
 
 > 请求参数
 
