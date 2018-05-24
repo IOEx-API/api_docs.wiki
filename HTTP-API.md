@@ -230,20 +230,9 @@ curl -i http://ioex.mo9.com/trade/search?tradePair=btc_usdt&orderType=limit&trad
 }
 
 ```
-
 ## 公共API
 
 #### GET /currency/all_list_target  查询支持的所有交易对及精度
-
-> 请求头  
-
-|参数名称 | 是否必须 | 描述 | 默认值 | 取值范围|
-|--------| -------- | --- | -----| --------|
-|appId| true | 用户访问key | |
-|timestamp| true | 时间戳 | |
-|signatureMethod| true | 签名方法 | |
-|secretKey| true | 访问密钥 | |
-|signature| true | 签名计算结果 | |
 
 > 请求参数
 
@@ -326,16 +315,6 @@ curl -i http://ioex.mo9.com/trade/search?tradePair=btc_usdt&orderType=limit&trad
 
 #### GET /currency/list  查询支持的所有币种
 
-> 请求头  
-
-|参数名称 | 是否必须 | 描述 | 默认值 | 取值范围|
-|--------| -------- | --- | -----| --------|
-|appId| true | 用户访问key | |
-|timestamp| true | 时间戳 | |
-|signatureMethod| true | 签名方法 | |
-|secretKey| true | 访问密钥 | |
-|signature| true | 签名计算结果 | |
-
 > 请求参数
 
 (无)
@@ -370,16 +349,6 @@ curl -i http://ioex.mo9.com/trade/search?tradePair=btc_usdt&orderType=limit&trad
 ## 交易API
 
 #### POST /order/delegate_limit 下单(限价)
-
-> 请求头  
-
-|参数名称 | 是否必须 | 描述 | 默认值 | 取值范围|
-|--------| -------- | --- | -----| --------|
-|appId| true | 用户访问key | |
-|timestamp| true | 时间戳 | |
-|signatureMethod| true | 签名方法 | |
-|secretKey| true | 访问密钥 | |
-|signature| true | 签名计算结果 | |
 
 > 请求参数
 
@@ -448,16 +417,6 @@ curl -i http://ioex.mo9.com/trade/search?tradePair=btc_usdt&orderType=limit&trad
 
 #### POST /order/cancel  委托撤销
 
-> 请求头  
-
-|参数名称 | 是否必须 | 描述 | 默认值 | 取值范围|
-|--------| -------- | --- | -----| --------|
-|appId| true | 用户访问key | |
-|timestamp| true | 时间戳 | |
-|signatureMethod| true | 签名方法 | |
-|secretKey| true | 访问密钥 | |
-|signature| true | 签名计算结果 | |
-
 > 请求参数
 
 |参数名称 | 是否必须 | 类型 | 描述 | 默认值 | 取值范围|
@@ -484,16 +443,6 @@ curl -i http://ioex.mo9.com/trade/search?tradePair=btc_usdt&orderType=limit&trad
 
 #### POST /order/cancel_all  委托全部撤销
 
-> 请求头  
-
-|参数名称 | 是否必须 | 描述 | 默认值 | 取值范围|
-|--------| -------- | --- | -----| --------|
-|appId| true | 用户访问key | |
-|timestamp| true | 时间戳 | |
-|signatureMethod| true | 签名方法 | |
-|secretKey| true | 访问密钥 | |
-|signature| true | 签名计算结果 | |
-
 > 请求参数
 
 |参数名称 | 是否必须 | 类型 | 描述 | 默认值 | 取值范围|
@@ -519,16 +468,6 @@ curl -i http://ioex.mo9.com/trade/search?tradePair=btc_usdt&orderType=limit&trad
 
 
 #### GET /order/detail  查询某个订单详情
-
-> 请求头  
-
-|参数名称 | 是否必须 | 描述 | 默认值 | 取值范围|
-|--------| -------- | --- | -----| --------|
-|appId| true | 用户访问key | |
-|timestamp| true | 时间戳 | |
-|signatureMethod| true | 签名方法 | |
-|secretKey| true | 访问密钥 | |
-|signature| true | 签名计算结果 | |
 
 > 请求参数
 
@@ -592,16 +531,6 @@ curl -i http://ioex.mo9.com/trade/search?tradePair=btc_usdt&orderType=limit&trad
 ```
 
 #### GET /order/list_current  查询当前委托
-
-> 请求头  
-
-|参数名称 | 是否必须 | 描述 | 默认值 | 取值范围|
-|--------| -------- | --- | -----| --------|
-|appId| true | 用户访问key | |
-|timestamp| true | 时间戳 | |
-|signatureMethod| true | 签名方法 | |
-|secretKey| true | 访问密钥 | |
-|signature| true | 签名计算结果 | |
 
 > 请求参数
 
@@ -668,16 +597,6 @@ curl -i http://ioex.mo9.com/trade/search?tradePair=btc_usdt&orderType=limit&trad
 
 
 #### GET /order/list_history  查询历史委托
-
-> 请求头  
-
-|参数名称 | 是否必须 | 描述 | 默认值 | 取值范围|
-|--------| -------- | --- | -----| --------|
-|appId| true | 用户访问key | |
-|timestamp| true | 时间戳 | |
-|signatureMethod| true | 签名方法 | |
-|secretKey| true | 访问密钥 | |
-|signature| true | 签名计算结果 | |
 
 > 请求参数
 
