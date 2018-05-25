@@ -88,7 +88,7 @@ appId=1234567&timestamp=2018-05-20T13:14:00Z&signatureMethod=HmacSHA1&secretKey=
 
 #### 账户API
 
-##### GET /account/find_accounts  获取指定用户的账户列表  
+##### GET /account/find_all_accounts 获取指定用户的账户列表  
 > 请求头  
 
 |参数名称 | 是否必须 | 描述 | 默认值 | 取值范围|
