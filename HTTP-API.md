@@ -49,7 +49,7 @@
   "message" : "系统内部错误"
 }
 ```
-**GET  /account/get\_account_balance 查询当前用户指定账户的余额**
+**GET  /account/get\_account_balance_info 查询当前用户指定账户的余额**
 
 请求参数:
 
