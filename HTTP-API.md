@@ -660,3 +660,177 @@ curl -i http://ioex.mo9.com/trade/search?tradePair=btc_usdt&orderType=limit&trad
     }
 }
 ```
+
+## GET /market/depth 获取 Market Depth 数据 ##
+
+> 请求参数
+
+|参数名称 | 是否必须 | 类型 | 描述 | 默认值 | 取值范围 |
+|--------| -------- | ---- | --- | -----| -------|
+| targetCurrency | true | string | 目标货币 | | BTC、ETH、LBA... | 
+| baseCurrency | true | string | 基准货币 | | USDT、BTC、ETH... |
+
+> 响应数据
+
+| 参数名称 | 数据类型 | 描述 | 取值范围 |
+| ------- | -------- | --- | -------- |
+| code  | integer | 请求的处理结果 | 0 或其余错误码 |
+| message | string | 错误信息 | |
+| data.entity | object | 响应的数据封装字段 | |
+| data.entities | array | 具体的数据列表 | |
+
+> 响应示例
+
+```json
+{
+	"code": 0,
+	"ts": 1527575681603,
+	"data": {
+		"entity": {
+			"ask": { 	//卖出单
+				"1.59": 2.38,	// 卖1价：卖1量
+				"2.16": 3.36,
+				"2.21": 1.38
+			},
+			"bid": {	//买入单
+				"1.0": 27.49,	// 买1价：买1量
+				"1.01": 46.53,
+				"1.02": 29.52
+			}
+		}
+	}
+}
+```
+
+## GET /market/history/kline 获取K线数据 ##
+
+> 请求参数
+
+|参数名称 | 是否必须 | 类型 | 描述 | 默认值 | 取值范围 |
+|--------| -------- | ---- | --- | -----| -------|
+| targetCurrency | true | string | 目标货币 | | BTC、ETH、LBA... | 
+| baseCurrency | true | string | 基准货币 | | USDT、BTC、ETH... |
+| period | true | string | K线类型 | | 1min, 5min, 15min, 30min, 60min, 1day, 1mon, 1week, 1year |
+| size | false | integer | 数量 | 300 | [1, 1000] |
+
+> 响应数据
+
+| 参数名称 | 数据类型 | 描述 | 取值范围 |
+| ------- | -------- | --- | -------- |
+| code  | integer | 请求的处理结果 | 0 或其余错误码 |
+| message | string | 错误信息 | |
+| data.entity | object | 响应的数据封装字段 | |
+| data.entities | array | 具体的数据列表 | |
+| close | float | 收盘价 | |
+| open | float | 开盘价 | |
+| low | float | 最低价 | |
+| high | float | 最高价 | |
+| vol | float | 成交量 | |
+| ts | timestamp | 时间戳 | |
+
+> 响应示例
+
+```json
+{
+	"code": 0,
+	"ts": 1527575681603,	//时间戳
+	"data": {
+		"entity": {
+			"close": 10.00000000,	//收盘价
+			"ts": 1527041335564,	//时间戳
+			"vol": 2730.00000000,	//成交额
+			"high": 80.56000000,	//最高价
+			"low": 10.00000000,		//最低价
+			"open": 80.56000000		//开盘价
+		}
+	}
+}
+```
+
+## GET /market/detail/merged 获取聚合行情 ##
+
+> 请求参数
+
+|参数名称 | 是否必须 | 类型 | 描述 | 默认值 | 取值范围 |
+|--------| -------- | ---- | --- | -----| -------|
+| targetCurrency | true | string | 目标货币 | | BTC、ETH、LBA... | 
+| baseCurrency | true | string | 基准货币 | | USDT、BTC、ETH... |
+
+> 响应数据
+
+| 参数名称 | 数据类型 | 描述 | 取值范围 |
+| ------- | -------- | --- | -------- |
+| code  | integer | 请求的处理结果 | 0 或其余错误码 |
+| message | string | 错误信息 | |
+| data.entity | object | 响应的数据封装字段 | |
+| open | float | 开盘价 | |
+| close | float | 收盘价 | |
+| high | float | 最高价 | |
+| low | float | 最低价 | |
+| vol | float | 交易量 | |
+| ask | array | 买 | |
+| bid | array | 卖 | |
+
+> 响应示例
+
+```json
+{
+  "code": 0,
+  "ts": 1527575681603,
+  "data": {
+    "entity": {
+      "open": 4321,
+      "close": 1234,
+      "high": 4321,
+      "low": 1234,
+      "vol": 123,
+      "ask": [
+        1000,
+        100.1
+      ],
+      "bid": [
+        2000,
+        200.1
+      ]
+    }
+  }
+}
+```
+
+## GET /market/history/trade 批量获取最近的交易记录 数据 ##
+
+> 请求参数
+
+|参数名称 | 是否必须 | 类型 | 描述 | 默认值 | 取值范围 |
+|--------| -------- | ---- | --- | -----| -------|
+| targetCurrency | true | string | 目标货币 | | BTC、ETH、LBA... | 
+| baseCurrency | true | string | 基准货币 | | USDT、BTC、ETH... |
+| size | true | integer | 数量 | |  [1, 2000] |
+
+> 响应数据
+
+| 参数名称 | 数据类型 | 描述 | 取值范围 |
+| ------- | -------- | --- | -------- |
+| code  | integer | 请求的处理结果 | 0 或其余错误码 |
+| message | string | 错误信息 | |
+| data.entity | object | 响应的数据封装字段 | |
+| data.entities | array | 具体的数据列表 | |
+
+> 响应示例
+
+```json
+{
+  "code": "0",
+  "ts": 1527575681603,
+  "data": {
+      "entities": [
+      {
+        "amount": 100,
+        "price": 100,
+        "direction": "buy",
+        "ts": 1527575681603
+      }
+    ]
+  }
+}
+```
