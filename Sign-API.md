@@ -1,4 +1,4 @@
-﻿﻿﻿﻿﻿﻿﻿﻿
+﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿  ﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿
 ## 签名策略
 [API 签名认证](https://github.com/IOEx-API/api_docs/wiki/sign-api)
 
@@ -6,12 +6,12 @@
 基于安全考虑，所有API 请求都必须进行签名运算。一个合法的请求由以下几部分组成:  
 
 -  请求地址 :  [https://api.ioex.com] 后面跟上请求的API地址。例：/account/find_accounts 
--  API 访问密钥（secretKey）:  您申请的 APIKEY 中的secretKey
--  API 用户访问key（appId）：您申请的 APIKEY 中的appId
--  时间戳（timestamp）：UTC时间时间戳-( 2018-05-20T13:14:00Z)
--  签名方法（signatureMethod）：用户计算签名的基于加密哈希函数和共享密钥的消息认证协议，使用HmacSHA1
+-  API 访问密钥（Secret-Key）:  您申请的 APIKEY 中的secretKey
+-  API 用户访问key（App-Id）：您申请的 APIKEY 中的appId
+-  时间戳（Timestamp）：UTC时间-毫秒级时间戳 (例: 1527836590520)
+-  签名方法（Signature-Method）：用户计算签名的基于加密哈希函数和共享密钥的消息认证协议，使用HmacSHA1
 -  请求参数：API 接口提供的可选参数或必选参数
--  签名（signature）: 按照一定规则签名计算得到的值，确保签名有效和未被篡改。  
+-  签名（Signature）: 按照一定规则签名计算得到的值，确保签名有效和未被篡改。  
 
 ## 签名运算  
  计算签名所需的步骤  
@@ -20,6 +20,8 @@
 因为使用 HMAC 进行签名计算时，使用不同内容计算得到的结果会完全不同。所以在进行签名计算前，请先对请求进行规范化处理。
 
 > GET请求  
+
+访问地址:  https://api.ioex.com?name=Bob&id=1001&address=beijing  
 
 对所有请求参数进行签名运算，并且ASCII码的顺序对参数key升序排列  
 
@@ -56,31 +58,47 @@ body=jsonstr
 ```
 2 规范要计算签名的请求头参数  
 
-请求中的请求头需要进行key0=vaule0&key1=value2格式进行规范  
+|Key | 是否必须 | 描述 | 默认值 | 取值范围|
+|--------| -------- | --- | -----| --------|
+|App-Id| true | 用户访问key | |
+|timestamp| true | 时间戳 | |毫秒级时间戳
+|Signature-Method| true | 签名方法 |HmacSHA1 |暂不可更改
+|Secret-Key| true | 访问密钥 | |
+
+请求中的请求头需要进行 key0=vaule0&key1=value2 格式进行规范。
+
+约定如下顺序  ：
+
+```
+App-Id
+Timestamp
+Signature-Method
+Secret-Key
+```  
 
 eg:  
 
-appId=1234567&timestamp=2018-05-20T13:14:00Z&signatureMethod=HmacSHA1&secretKey=xxxxxxx
+App-Id=1234567&Timestamp=2018-05-20T13:14:00Z&Signature-Method=HmacSHA1&Secret-Key=xxxxxxx
 
 3 规范所需要进行签名的最终数据
 将请求头和请求参数进行组装
 >GET请求
 
-appId=1234567&timestamp=2018-05-20T13:14:00Z&signatureMethod=HmacSHA1&secretKey=xxxxxxx&address=beijing&id=1001&name=Bob
+App-Id=1234567&Timestamp=2018-05-20T13:14:00Z&Signature-Method=HmacSHA1&Secret-Key=xxxxxxx&address=beijing&id=1001&name=Bob
 
 > POST请求
 
-appId=1234567&timestamp=2018-05-20T13:14:00Z&signatureMethod=HmacSHA1&secretKey=xxxxxxx&body=jsonstr
+App-Id=1234567&Timestamp=2018-05-20T13:14:00Z&Signature-Method=HmacSHA1&Secret-Key=xxxxxxx&body=jsonstr
 
 4 将需要签名的数据进行签名运算  
 
 *  要进行签名计算的字符串（第3步中得到的结果）
-*  要进行签名的密钥（SecretKey）  
+*  要进行签名的密钥（Secret-Key）  
 *  得到签名计算结果并进行 Base64编码
 
 5 得到的签名计算结果  
 
-签名计结果作为请求参数放到API请求头字段（signature）中
+签名计结果作为请求参数放到API请求头字段（Signature）中
 
 6 发送API请求  
 
@@ -88,7 +106,7 @@ appId=1234567&timestamp=2018-05-20T13:14:00Z&signatureMethod=HmacSHA1&secretKey=
 
 #### 账户API
 
-##### GET /account/find_all_accounts 获取指定用户的账户列表  
+##### GET /account/find_all_all_accounts 获取指定用户的账户列表  
 > 请求头  
 
 |参数名称 | 是否必须 | 描述 | 默认值 | 取值范围|
@@ -142,6 +160,31 @@ appId=1234567&timestamp=2018-05-20T13:14:00Z&signatureMethod=HmacSHA1&secretKey=
   "message" : "系统内部错误"
 }
 ```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
