@@ -84,11 +84,11 @@ App-Id=1234567&Timestamp=2018-05-20T13:14:00Z&Signature-Method=HmacSHA1&Secret-K
 将请求头和请求参数进行组装
 >GET请求
 
-App-Id=1234567&Timestamp=2018-05-20T13:14:00Z&Signature-Method=HmacSHA1&Secret-Key=xxxxxxx&address=beijing&id=1001&name=Bob
+App-Id=1234567&Timestamp=1527836590520&Signature-Method=HmacSHA1&Secret-Key=xxxxxxx&address=beijing&id=1001&name=Bob
 
 > POST请求
 
-App-Id=1234567&Timestamp=2018-05-20T13:14:00Z&Signature-Method=HmacSHA1&Secret-Key=xxxxxxx&body=jsonstr
+App-Id=1234567&Timestamp=1527836590520&Signature-Method=HmacSHA1&Secret-Key=xxxxxxx&body=jsonstr
 
 4 将需要签名的数据进行签名运算  
 
