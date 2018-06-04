@@ -61,7 +61,7 @@ body=jsonstr
 |Key | 是否必须 | 描述 | 默认值 | 取值范围|
 |--------| -------- | --- | -----| --------|
 |App-Id| true | 用户访问key | |
-|timestamp| true | 时间戳 | |毫秒级时间戳
+|Timestamp| true | 时间戳 | |毫秒级时间戳
 |Signature-Method| true | 签名方法 |HmacSHA1 |暂不可更改
 |Secret-Key| true | 访问密钥 | |
 
@@ -111,11 +111,11 @@ App-Id=1234567&Timestamp=1527836590520&Signature-Method=HmacSHA1&Secret-Key=xxxx
 
 |参数名称 | 是否必须 | 描述 | 默认值 | 取值范围|
 |--------| -------- | --- | -----| --------|
-|appId| true | 用户访问key | |
-|timestamp| true | 时间戳 | |
-|signatureMethod| true | 签名方法 | |
-|secretKey| true | 访问密钥 | |
-|signature| true | 签名计算结果 | |
+|App-Id| true | 用户访问key | |
+|Timestamp| true | 时间戳 | |
+|Signature-Method| true | 签名方法 | |
+|Secret-Key| true | 访问密钥 | |
+|Signature| true | 签名计算结果 | |
 > 请求参数
 
 |参数名称 | 是否必须 | 类型 | 描述 | 默认值 | 取值范围|
