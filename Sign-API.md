@@ -126,7 +126,7 @@ App-Id=1234567&Timestamp=1527836590520&Signature-Method=HmacSHA1&Secret-Key=xxxx
 
 | 参数名称 | 数据类型 | 描述 | 取值范围 |
 | ------- | -------- | --- | -------- |
-| code  | integer | 请求的处理结果 | 0 或其余错误码 |
+| code  | string | 请求的处理结果 | 0 或其余错误码 |
 | message | string | 错误信息 | |
 | data | object | 响应的数据封装字段 | |
 | data.entities | array | 具体的数据列表 | |
